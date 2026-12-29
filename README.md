@@ -7,10 +7,12 @@ MVP del ejercicio técnico con React, Vite, TypeScript y Express. Los candidatos
 Node.js 24 LTS y npm.
 
 ## Instalación
+Desde la carpeta principal que engloba el backend y frontend:
 
     npm install
 
 ## Desarrollo
+Desde la carpeta principal que engloba el backend y frontend:
 
     npm run dev
 
