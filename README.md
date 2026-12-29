@@ -1,61 +1,42 @@
 # Directorio de candidatos
 
-Estructura inicial del ejercicio técnico con React, Vite, TypeScript y Express.
+MVP del ejercicio técnico con React, Vite, TypeScript y Express. Los candidatos se almacenan en memoria y se reinician al detener la API.
 
 ## Requisitos
 
-Node.js 20.19 o superior y npm.
+Node.js 24 LTS y npm.
 
 ## Instalación
 
-```bash
-npm install
-```
+    npm install
 
 ## Desarrollo
 
-```bash
-npm run dev
-```
+    npm run dev
 
-El frontend se abre en http://localhost:5173 y la API escucha en http://localhost:3001.
+Frontend en http://localhost:5173 y API en http://localhost:3001.
 
-Para iniciar cada servicio por separado:
+Para ejecutar los servicios por separado, usa `npm run dev -w backend` y `npm run dev -w frontend` en terminales distintas.
 
-```bash
-npm run dev -w backend
-npm run dev -w frontend
-```
+## Compilación y pruebas
 
-## Compilación
+    npm run build
+    npm run test -w backend
 
-```bash
-npm run build
-```
+Las pruebas incluyen la API y la validación de respuestas del frontend.
 
 ## Decisiones técnicas
 
-- React y Vite facilitan el desarrollo de una sola pantalla.
-- TypeScript aporta tipado estático a ambos servicios.
-- Express permite implementar las rutas REST solicitadas.
-- npm workspaces permite instalar las dependencias desde la raíz.
-- CORS habilita la comunicación local entre frontend y backend.
-
-La API ofrece GET y POST en /candidates. Los datos se guardan en memoria y se reinician al detener el servidor. La interfaz carga la lista y la actualiza después de agregar un candidato.
-
-
-## Pruebas
-
-`ash
-npm run test -w backend
-``n
-Las pruebas comprueban la lista inicial, la validación, los errores de JSON y tamaño, y el registro de candidatos.
-
+- React y Vite permiten desarrollar una sola pantalla.
+- TypeScript aporta tipado estático.
+- Express expone GET y POST en /candidates.
+- npm workspaces instala las dependencias desde la raíz.
+- CORS permite la comunicación local entre servicios.
 
 ## Validación y disponibilidad
 
-El frontend y la API validan nombres de hasta 50 caracteres con letras Unicode y espacios. Se admiten tildes y se eliminan espacios al inicio y al final. La API responde 400 ante entradas inválidas.
+El paquete compartido `@directorio/validation` contiene la regla usada por React y Express. Ambos servicios validan nombres de hasta 50 caracteres con letras Unicode y espacios. Se admiten tildes y se eliminan espacios al inicio y al final.
 
-La lista permitida rechaza caracteres habituales en cargas de inyección SQL. Actualmente no se ejecuta SQL. Si se incorpora una base de datos, se deben usar consultas parametrizadas y evitar concatenar entradas del usuario.
+Actualmente no se ejecuta SQL. Si se incorpora una base de datos, se deben usar consultas parametrizadas y evitar concatenar entradas del usuario.
 
-Si la API no responde o devuelve un error 5xx, la interfaz muestra «El sistema no se encuentra disponible ahora» y permite reintentar.
+Si la API no responde o devuelve un error 5xx, la interfaz muestra un mensaje de indisponibilidad y permite reintentar.

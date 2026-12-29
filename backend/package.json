@@ -7,9 +7,10 @@
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
-    "test": "tsx --test test/candidates.test.ts"
+    "test": "tsx --test test/candidates.test.ts ../frontend/test/candidateData.test.ts ../shared/test/validation.test.ts"
   },
   "dependencies": {
+    "@directorio/validation": "*",
     "cors": "^2.8.5",
     "express": "^5.1.0"
   },
