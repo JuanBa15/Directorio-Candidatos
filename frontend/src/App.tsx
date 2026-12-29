@@ -5,12 +5,13 @@ import {
   getCandidates,
   type Candidate,
 } from "./services/candidates";
-import { validateName } from "@directorio/validation";
+import { isNameInputAllowed, validateName } from "@directorio/validation";
 
 export default function App() {
   const [candidates, setCandidates] = useState<Candidate[]>([]);
   const [name, setName] = useState("");
   const [touched, setTouched] = useState(false);
+  const [rejectedInput, setRejectedInput] = useState(false);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
@@ -44,10 +45,11 @@ export default function App() {
     return () => controller.abort();
   }, [loadCandidates]);
 
-  const fieldError = touched ? validateName(name) : null;
+  const fieldError = rejectedInput ? "Solo se permiten letras y espacios." : touched ? validateName(name) : null;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setRejectedInput(false);
     setTouched(true);
     if (validateName(name) || !loaded || loading || saving || unavailable) return;
     setSaving(true);
@@ -83,7 +85,13 @@ export default function App() {
             id="name"
             value={name}
             onChange={(event) => {
-              setName(event.target.value);
+              const value = event.target.value;
+              if (!isNameInputAllowed(value)) {
+                setRejectedInput(true);
+                return;
+              }
+              setRejectedInput(false);
+              setName(value);
               setTouched(true);
               setSaveError("");
             }}
