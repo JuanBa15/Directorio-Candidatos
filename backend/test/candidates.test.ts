@@ -20,7 +20,7 @@ test('directorio de candidatos', async (t) => {
       assert.deepEqual(await response.json(), [{ id: 1, name: 'Ana' }, { id: 2, name: 'Luis' }]);
     });
     await t.test('rechaza nombres inválidos', async () => {
-      for (const body of ['{}', '{"name":"  "}', '{"name":42}', JSON.stringify({ name: 'a'.repeat(101) })]) {
+      for (const body of [JSON.stringify({ name: "x' OR 1=1 --" }), JSON.stringify({ name: 'Ana; DROP TABLE users' }), JSON.stringify({ name: 'Ana123' }), '{}', '{"name":"  "}', '{"name":42}', JSON.stringify({ name: 'a'.repeat(51) })]) {
         assert.equal((await post(body)).status, 400);
       }
     });
@@ -42,4 +42,5 @@ test('directorio de candidatos', async (t) => {
     await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
   }
 });
+
 

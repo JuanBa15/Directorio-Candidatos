@@ -51,3 +51,11 @@ npm run test -w backend
 ``n
 Las pruebas comprueban la lista inicial, la validación, los errores de JSON y tamaño, y el registro de candidatos.
 
+
+## Validación y disponibilidad
+
+El frontend y la API validan nombres de hasta 50 caracteres con letras Unicode y espacios. Se admiten tildes y se eliminan espacios al inicio y al final. La API responde 400 ante entradas inválidas.
+
+La lista permitida rechaza caracteres habituales en cargas de inyección SQL. Actualmente no se ejecuta SQL. Si se incorpora una base de datos, se deben usar consultas parametrizadas y evitar concatenar entradas del usuario.
+
+Si la API no responde o devuelve un error 5xx, la interfaz muestra «El sistema no se encuentra disponible ahora» y permite reintentar.

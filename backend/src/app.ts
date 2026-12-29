@@ -1,5 +1,6 @@
 import cors from 'cors';
 import express, { type ErrorRequestHandler } from 'express';
+import { validateName } from './validateName.js';
 
 export function createApp() {
   const app = express();
@@ -18,11 +19,12 @@ export function createApp() {
 
   app.post('/candidates', (req, res) => {
     const name = req.body?.name;
-    if (typeof name !== 'string' || !name.trim() || name.trim().length > 100) {
-      res.status(400).json({ error: 'El nombre debe tener entre 1 y 100 caracteres.' });
+    const error = validateName(name);
+    if (error) {
+      res.status(400).json({ error });
       return;
     }
-    const candidate = { id: nextId++, name: name.trim() };
+    const candidate = { id: nextId++, name: (name as string).normalize('NFC').trim() };
     candidates.push(candidate);
     res.status(201).json(candidate);
   });
@@ -40,3 +42,4 @@ export function createApp() {
   app.use(handleError);
   return app;
 }
+
