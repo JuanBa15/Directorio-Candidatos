@@ -43,3 +43,11 @@ npm run build
 
 La API ofrece GET y POST en /candidates. Los datos se guardan en memoria y se reinician al detener el servidor. La interfaz carga la lista y la actualiza después de agregar un candidato.
 
+
+## Pruebas
+
+`ash
+npm run test -w backend
+``n
+Las pruebas comprueban la lista inicial, la validación, los errores de JSON y tamaño, y el registro de candidatos.
+
