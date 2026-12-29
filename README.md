@@ -40,3 +40,23 @@ El paquete compartido `@directorio/validation` contiene la regla usada por React
 Actualmente no se ejecuta SQL. Si se incorpora una base de datos, se deben usar consultas parametrizadas y evitar concatenar entradas del usuario.
 
 Si la API no responde o devuelve un error 5xx, la interfaz muestra un mensaje de indisponibilidad y permite reintentar.
+
+## Sugerencia para PowerShell en Windows
+
+Si PowerShell bloquea npm.ps1 al ejecutar npm run dev, puedes consultar las políticas vigentes.
+
+    Get-ExecutionPolicy -List
+
+Si tu equipo lo permite, puedes habilitar scripts locales para tu usuario.
+
+    Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+
+Esta política permite scripts locales sin firmar y exige firmas para scripts descargados de Internet. Si una política de la organización prevalece, consulta al administrador.
+
+Después puedes ejecutar
+
+    npm run dev
+
+También puedes usar npm.cmd sin cambiar la política.
+
+    npm.cmd run dev
