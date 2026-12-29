@@ -29,11 +29,15 @@ Las pruebas incluyen la API y la validación de respuestas del frontend.
 
 ## Decisiones técnicas
 
-- React y Vite permiten desarrollar una sola pantalla.
-- TypeScript aporta tipado estático.
-- Express expone GET y POST en /candidates.
-- npm workspaces instala las dependencias desde la raíz.
-- CORS permite la comunicación local entre servicios.
+- **React y Vite** — permiten construir y ejecutar rápidamente la interfaz de una sola pantalla.
+- **TypeScript** — aporta tipado estático y ayuda a detectar errores durante el desarrollo.
+- **Express** — simplifica la implementación de los endpoints REST GET y POST de candidatos.
+- **Array en memoria** — cumple la restricción del ejercicio y evita configurar una base de datos. Los registros nuevos se pierden al reiniciar la API.
+- **Fetch nativo** — permite consumir la API desde el navegador sin instalar otra biblioteca HTTP.
+- **Validador compartido** — mantiene las mismas reglas de nombres en React y Express. El servidor valida cada solicitud.
+- **CORS** — permite que el frontend local consulte la API, que escucha en otro puerto.
+- **npm workspaces** — centraliza la instalación y los comandos de los paquetes desde la raíz.
+- **node:test** — permite ejecutar pruebas automatizadas con el módulo de pruebas integrado de Node.js.
 
 ## Validación y disponibilidad
 
